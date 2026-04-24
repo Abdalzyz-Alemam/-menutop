@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | منيو توب</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- App Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i data-lucide="layout-template"></i>
+            منيو توب
+        </a>
+        <div class="nav-links">
+            <button class="btn btn-primary" id="save-menu-btn">
+                <i data-lucide="save"></i>
+                حفظ المنيو
+            </button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Editor Sidebar -->
+        <aside class="editor-panel">
+            <h2 style="margin-bottom: 2rem;">منشئ المنيو</h2>
+            
+            <!-- Basic Info -->
+            <div class="form-group">
+                <label>اسم المطعم</label>
+                <input type="text" id="res-name" placeholder="مثلاً: بطاطساية" value="مطعم جديد">
+            </div>
+
+            <div class="form-group">
+                <label>ألوان الهوية</label>
+                <div class="color-inputs">
+                    <div class="color-input-wrapper">
+                        <input type="color" id="primary-color" value="#2563eb">
+                    </div>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="secondary-color" value="#1e293b">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>رابط الشعار (اختياري)</label>
+                <input type="text" id="res-logo" placeholder="https://image-url.com">
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--c-border); margin: 2rem 0;">
+
+            <!-- Menu Content -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="font-size: 1rem;">محتويات المنيو</h3>
+                <button class="btn" style="padding: 4px 12px; font-size: 0.8rem;" id="add-item-btn">
+                    <i data-lucide="plus"></i> إضافة صنف
+                </button>
+            </div>
+
+            <div id="menu-items-editor-container">
+                <!-- Items will be injected here -->
+            </div>
+
+            <!-- Dashboard Actions -->
+            <div class="app-actions">
+                <button class="btn" style="flex: 1; border: 1px solid var(--c-border);" id="generate-qr-btn">
+                    <i data-lucide="qr-code"></i> رمز QR
+                </button>
+                <button class="btn" style="flex: 1; border: 1px solid var(--c-border);" id="print-menu-btn">
+                    <i data-lucide="printer"></i> تحميل PDF
+                </button>
+            </div>
+        </aside>
+
+        <!-- Live Preview -->
+        <main class="preview-panel">
+            <div class="menu-preview-frame" id="menu-live-preview">
+                <div style="text-align: center;">
+                    <img src="" id="p-logo" class="preview-logo hidden">
+                    <h1 id="p-name" class="preview-restaurant-name">مطعم جديد</h1>
+                </div>
+
+                <div id="p-content">
+                    <!-- Sections and Items will render here -->
+                    <div class="preview-section">
+                        <div class="preview-section-title">الأصناف</div>
+                        <div id="p-items-list">
+                            <!-- Items list -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- QR Modal -->
+    <div id="qr-modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1rem;">رمز QR الخاص بك</h2>
+            <p style="margin-bottom: 2rem; color: var(--c-text-muted);">يمكن للزبائن مسح هذا الرمز لمشاهدة المنيو الرقمي الخاص بك.</p>
+            <div id="qrcode-container" style="display: flex; justify-content: center; margin-bottom: 2rem;"></div>
+            <button class="btn btn-primary" onclick="document.getElementById('qr-modal').style.display = 'none'">إغلاق</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

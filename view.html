@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاهدة المنيو | منيو توب</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: var(--c-bg); }
+        .view-frame {
+            max-width: 500px;
+            margin: 2rem auto;
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: var(--radius-lg);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="view-frame" id="menu-view">
+        <div style="text-align: center;">
+            <img src="" id="v-logo" class="preview-logo" style="display: none;">
+            <h1 id="v-name" class="preview-restaurant-name" style="color: var(--user-primary);"></h1>
+        </div>
+
+        <div id="v-content">
+            <div class="preview-section">
+                <div class="preview-section-title" style="border-bottom: 2px solid var(--user-primary);">قائمة الطعام</div>
+                <div id="v-items-list">
+                    <!-- Items -->
+                </div>
+            </div>
+        </div>
+        
+        <footer style="margin-top: 4rem; text-align: center; font-size: 0.8rem; color: var(--c-text-muted);">
+            منيو رقمي بواسطة <a href="index.html" style="color: var(--c-primary); font-weight: 700;">منيو توب</a>
+        </footer>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const resId = parseInt(urlParams.get('id'));
+        const restaurants = JSON.parse(localStorage.getItem('mt_restaurants') || '[]');
+        const restaurant = restaurants[resId];
+
+        if (restaurant) {
+            document.title = restaurant.restaurantName + " | منيو توب";
+            document.getElementById('v-name').textContent = restaurant.restaurantName;
+            document.documentElement.style.setProperty('--user-primary', restaurant.primaryColor);
+            
+            if (restaurant.logoUrl) {
+                const logo = document.getElementById('v-logo');
+                logo.src = restaurant.logoUrl;
+                logo.style.display = 'inline-block';
+            }
+
+            document.getElementById('v-items-list').innerHTML = restaurant.items.map(item => `
+                <div class="preview-item">
+                    <div class="preview-item-info">
+                        <h4>${item.name}</h4>
+                        <p>${item.description}</p>
+                    </div>
+                    <span class="preview-item-price">${item.price} ج.س</span>
+                </div>
+            `).join('');
+        } else {
+            document.body.innerHTML = '<div style="text-align:center; padding: 5rem;">المنيو غير موجود</div>';
+        }
+    </script>
+</body>
+</html>

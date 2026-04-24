@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | منيو توب</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i data-lucide="layout-template"></i>
+            منيو توب
+        </a>
+        <div class="nav-links">
+            <button class="btn btn-primary" id="add-res-btn">
+                <i data-lucide="plus"></i>
+                إضافة مطعم جديد
+            </button>
+            <button class="btn" style="background: #f1f5f9;" id="logout-btn">خروج</button>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 3rem 2rem;">
+        <h2 style="margin-bottom: 2rem;">إدارة المطاعم</h2>
+        
+        <div id="restaurants-grid" class="grid">
+            <!-- Restaurants list will be injected here -->
+        </div>
+    </div>
+
+    <script>
+        if (sessionStorage.getItem('admin_auth') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        const grid = document.getElementById('restaurants-grid');
+        const addBtn = document.getElementById('add-res-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        function loadRestaurants() {
+            const data = JSON.parse(localStorage.getItem('mt_restaurants') || '[]');
+            grid.innerHTML = data.map((res, index) => `
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3>${res.restaurantName}</h3>
+                            <p style="font-size: 0.8rem;">${res.items.length} صنف</p>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                             <button class="btn" style="padding: 4px; background: #f8fafc;" onclick="editRes(${index})"><i data-lucide="edit"></i></button>
+                             <button class="btn" style="padding: 4px; background: #fee2e2; color: #ef4444;" onclick="deleteRes(${index})"><i data-lucide="trash"></i></button>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                         <a href="app.html?id=${index}" class="btn btn-primary" style="width: 100%; justify-content: center;">تعديل المنيو</a>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        addBtn.addEventListener('click', () => {
+            const data = JSON.parse(localStorage.getItem('mt_restaurants') || '[]');
+            data.push({
+                restaurantName: "مطعم جديد",
+                primaryColor: "#2563eb",
+                secondaryColor: "#1e293b",
+                logoUrl: "",
+                items: []
+            });
+            localStorage.setItem('mt_restaurants', JSON.stringify(data));
+            loadRestaurants();
+        });
+
+        window.deleteRes = (index) => {
+            if (confirm('هل أنت متأكد من حذف هذا المطعم؟')) {
+                const data = JSON.parse(localStorage.getItem('mt_restaurants') || '[]');
+                data.splice(index, 1);
+                localStorage.setItem('mt_restaurants', JSON.stringify(data));
+                loadRestaurants();
+            }
+        };
+
+        window.editRes = (index) => {
+            const data = JSON.parse(localStorage.getItem('mt_restaurants') || '[]');
+            const newName = prompt('اسم المطعم الجديد:', data[index].restaurantName);
+            if (newName) {
+                data[index].restaurantName = newName;
+                localStorage.setItem('mt_restaurants', JSON.stringify(data));
+                loadRestaurants();
+            }
+        };
+
+        logoutBtn.addEventListener('click', () => {
+            sessionStorage.removeItem('admin_auth');
+            window.location.href = 'index.html';
+        });
+
+        loadRestaurants();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
